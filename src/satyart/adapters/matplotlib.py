@@ -1554,7 +1554,11 @@ class MatplotlibAdapter(BackendAdapter):
             if is_div:
                 vmin, vmax = m.get_clim()
                 if vmin is not None and vmax is not None and vmin < 0 < vmax:
-                    zero = float(m.norm(0))
+                    norm = m.norm
+                    if isinstance(norm, mcolors.Normalize):
+                        zero = float(norm(0))
+                    else:
+                        zero = float(np.asanyarray(norm(np.array([0]))).flat[0])
                     if 0 < zero < 1:
                         stops = list(zip((0.0, zero, 1.0), tokens.diverging_stops))
                         m.set_cmap(mcolors.LinearSegmentedColormap.from_list(satyart_div.name, stops))
@@ -1583,20 +1587,23 @@ class MatplotlibAdapter(BackendAdapter):
                     m.set_edgecolor(tokens.surface)
                     m.set_linewidth(2.0)
 
-            if ax.texts and m.get_array() is not None:
+            if ax.texts and (arr := m.get_array()) is not None:
                 norm = m.norm
                 active_cmap = m.get_cmap()
                 for txt in ax.texts:
                     txt.set_fontfamily(body_fonts)
                     try:
                         x, y = txt.get_position()
-                        arr = m.get_array()
                         if hasattr(arr, "shape") and len(arr.shape) == 2:
                             ri = int(math.floor(y))
                             ci = int(math.floor(x))
                             if 0 <= ri < arr.shape[0] and 0 <= ci < arr.shape[1]:
                                 val = float(arr[ri, ci])
-                                r, g, b, _ = active_cmap(norm(val))
+                                if isinstance(norm, mcolors.Normalize):
+                                    normalized = norm(val)
+                                else:
+                                    normalized = np.asanyarray(norm(np.array([val]))).flat[0]
+                                r, g, b, _ = active_cmap(normalized)
                                 lum = 0.299 * r + 0.587 * g + 0.114 * b
                                 txt.set_color("#FFFFFF" if lum < 0.62 else tokens.text_primary)
                     except (ValueError, TypeError, OverflowError):
