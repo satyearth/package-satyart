@@ -1,6 +1,6 @@
 # SatyArt API Reference
 
-**Version** `1.0.0`
+**Version** `1.0.1`
 
 SatyArt has one public functional API:
 
@@ -22,6 +22,23 @@ Applies `"normal"` (Botanical Terracotta) or `"premium"` (Premium Editorial) to 
 |---|---|---|
 | `target` | `None` | Existing chart, figure, axes, grid, or visualization object. When omitted, SatyArt detects the active open Matplotlib figure. |
 | `style` | `"normal"` | `"normal"` or `"premium"`. Invalid values raise `InvalidStyleError`. |
+
+### First chart
+
+Install with `pip install "satyart[matplotlib]"`. In notebooks, create and style the figure in one cell. Displaying it can close it.
+
+```python
+import matplotlib.pyplot as plt
+import satyart
+
+fig, ax = plt.subplots()
+ax.bar(["Jan", "Feb", "Mar"], [120, 180, 150])
+satyart.beautify()
+fig.savefig("chart.png", dpi=300)
+plt.show()
+```
+
+For a self-contained Plotly page, use `fig.write_html("chart.html", include_plotlyjs=True)` after styling.
 
 ### Supported forms
 
@@ -57,6 +74,12 @@ chart = satyart.beautify(chart, style="premium")
 - Core import is dependency-free and performs no global Matplotlib configuration.
 - Run beautify before closing a Matplotlib figure.
 - Save with the plotting library's native method before display.
+
+### How styling works
+
+SatyArt validates the style, resolves open pyplot figures and selects an adapter from the target's type hierarchy. Adapters implement `can_handle(target)` and `beautify(target, style="normal")`. See [backend targets and limitations](COMPATIBILITY.md).
+
+Matplotlib groups axes by figure and replaces generated labels, tracks and obsolete colorbars. It registers bundled fonts lazily. Declarative adapters replace SatyArt options while preserving user settings and hooks. Weak identity tracking supports unhashable Plotnine objects. SatyArt leaves IPython settings unchanged.
 
 ## Exceptions
 

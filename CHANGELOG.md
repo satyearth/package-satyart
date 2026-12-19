@@ -2,6 +2,11 @@
 
 All notable changes to **SatyArt** (`satyart`) will be documented in this file.
 
+## [1.0.1] ? Repository & Documentation Cleanup
+
+- Simplify the README and notebook, consolidate guides and remove redundant gallery outputs.
+- Keep the public API, styles, backend support and dependency requirements unchanged.
+
 ## [1.0.0] — First stable release
 
 The public API remains `satyart.beautify(target=None, style="normal")` and `satyart.__version__`. Both styles are free. The core has no mandatory dependencies.

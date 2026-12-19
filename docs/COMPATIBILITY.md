@@ -1,6 +1,6 @@
 # SatyArt Compatibility
 
-SatyArt 1.0.0 supports beautification across 16 visualization ecosystems.
+SatyArt supports Python 3.9?3.14 and beautification across 16 visualization ecosystems.
 
 | Ecosystem | Adapter | Target pattern |
 |---|---|---|
@@ -27,7 +27,7 @@ Install `satyart` for the dependency-free core. Individual extras are `matplotli
 
 ## Compatibility evidence for 1.0.0
 
-Before the version change, the complete 65-test stability suite passed on Windows with CPython 3.9.25, 3.10.22, 3.11.18, 3.12.16, 3.13.18 and 3.14.10. Each run included all optional ecosystems. The [CI workflow](https://github.com/satyearth/satyart/actions/workflows/ci.yml) tests Linux, macOS and Windows across those six Python series.
+For 1.0.0, the complete 65-test stability suite passed on Windows with CPython 3.9.25, 3.10.22, 3.11.18, 3.12.16, 3.13.18 and 3.14.10. Each run included all optional ecosystems. The [CI workflow](https://github.com/satyearth/satyart/actions/workflows/ci.yml) tests Linux, macOS and Windows across those six Python series.
 
 The Python 3.10 run paired Matplotlib 3.6.0, Seaborn 0.12.0, Pandas 1.5.0, Plotly 5.10.0, PyECharts 2.0.0, Plotnine 0.12.0, HoloViews 1.16.0 and hvPlot 0.9.0. Polars 1.6.0 requires Altair 5.4.0 for its plotting API. Panel 1.0 requires Bokeh 3.1.1 in this stack. Standalone tests also exercised Altair 5.0.0 and Bokeh 3.0.0. Older Plotly versions render square bars when the rounded-corner property is unavailable.
 

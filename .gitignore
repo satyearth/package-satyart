@@ -47,7 +47,7 @@ gitleaks*
 .ipynb_checkpoints/
 .venv-*/
 *.png
-!examples/output/**/*.png
+!examples/output/comparisons/*_master9.png
 !references/**/*.png
 
 # OS / IDE artifacts

@@ -2,7 +2,7 @@
 
 ## Project Identity
 
-- Package: `satyart` (`1.0.0`) — "One Line. Beautiful Charts."
+- Package: `satyart` (`1.0.1`) — "One Line. Beautiful Charts."
 - Mission: Beautify existing charts across Python visualization ecosystems without changing data or analytical meaning.
 - Public API: only `satyart.beautify(target=None, style="normal")` and `satyart.__version__`.
 - Users save charts with their plotting library's native functionality.
@@ -42,7 +42,7 @@ Core imports remain dependency-free. Plotting libraries and Matplotlib font regi
 
 ## Development Workflow
 
-1. Read `docs/BLUEPRINT.md` and `docs/COMPATIBILITY.md`.
+1. Read `docs/API.md` and `docs/COMPATIBILITY.md`.
 2. Make surgical changes that preserve existing behavior.
 3. Run `python -m pytest`.
 4. Run the relevant lint/type checks available in the repository.
