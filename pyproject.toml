@@ -30,10 +30,10 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/satyearth/satyart"
-Repository = "https://github.com/satyearth/satyart.git"
-Documentation = "https://github.com/satyearth/satyart#readme"
-Issues = "https://github.com/satyearth/satyart/issues"
+Homepage = "https://github.com/satyearth/package-satyart"
+Repository = "https://github.com/satyearth/package-satyart.git"
+Documentation = "https://github.com/satyearth/package-satyart#readme"
+Issues = "https://github.com/satyearth/package-satyart/issues"
 
 [project.optional-dependencies]
 matplotlib = ["matplotlib>=3.6"]

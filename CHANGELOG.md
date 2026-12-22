@@ -2,6 +2,10 @@
 
 All notable changes to **SatyArt** (`satyart`) will be documented in this file.
 
+## [Unreleased]
+
+- Update GitHub links for the repository rename to `satyearth/package-satyart`.
+
 ## [1.0.1] ? Repository & Documentation Cleanup
 
 - Simplify the README and notebook, consolidate guides and remove redundant gallery outputs.
